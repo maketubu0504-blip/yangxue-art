@@ -94,6 +94,7 @@
             font-size: 13px;
             letter-spacing: 0.14em;
         }
+        .news-media--filled::before { display: none; }
         .news-category {
             position: absolute;
             top: 14px;
@@ -106,7 +107,7 @@
         .news-category--accent { background: #c9a87c; }
         .news-category--primary { background: #2c3e2d; }
     </style>
-    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/site.css?v=20261230-curated2">
 </head>
 <body class="bg-cream text-primary font-sans">
     <!-- 导航栏 -->
@@ -218,20 +219,19 @@
     <section class="py-16 bg-cream">
         <div class="container mx-auto px-6 lg:px-12">
             <!-- 分类标签 -->
-            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in">
-                <button class="px-6 py-2 bg-accent text-white text-sm tracking-wider hover:bg-primary transition-colors duration-300">全部</button>
-                <button class="px-6 py-2 bg-white text-primary text-sm tracking-wider hover:bg-accent hover:text-white transition-colors duration-300">媒体报道</button>
-                <button class="px-6 py-2 bg-white text-primary text-sm tracking-wider hover:bg-accent hover:text-white transition-colors duration-300">活动讯息</button>
-                <button class="px-6 py-2 bg-white text-primary text-sm tracking-wider hover:bg-accent hover:text-white transition-colors duration-300">展览讯息</button>
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in" id="newsFilters">
+                <button type="button" data-filter="全部" class="news-filter-btn px-6 py-2 bg-primary text-white text-sm tracking-wider hover:bg-primary transition-colors duration-300">全部</button>
+                <button type="button" data-filter="媒体报道" class="news-filter-btn px-6 py-2 bg-white text-primary text-sm tracking-wider hover:bg-primary hover:text-white transition-colors duration-300">媒体报道</button>
+                <button type="button" data-filter="活动讯息" class="news-filter-btn px-6 py-2 bg-white text-primary text-sm tracking-wider hover:bg-primary hover:text-white transition-colors duration-300">活动讯息</button>
+                <button type="button" data-filter="展览讯息" class="news-filter-btn px-6 py-2 bg-white text-primary text-sm tracking-wider hover:bg-primary hover:text-white transition-colors duration-300">展览讯息</button>
             </div>
 
             <!-- 新闻卡片网格 -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- 新闻卡片1 -->
-                <div class="news-card bg-white overflow-hidden fade-in">
-                    <div class="news-media" data-material-slot="004">
-                        <!-- 素材位 004：后续替换为新闻封面图片。原临时图 images/杨雪介绍.png 已隐藏。 -->
-                        <div class="news-placeholder"><strong>图片位 004</strong><small>建议 4:3 横版封面</small></div>
+                <div class="news-card bg-white overflow-hidden fade-in" data-category="媒体报道">
+                    <div class="news-media news-media--filled" data-material-slot="004">
+                        <img src="images/curated/news-004-renmin.jpg" alt="人民日报专题报道拍摄现场，杨雪在绷架前刺绣" width="960" height="720" loading="lazy">
                         <span class="news-category news-category--accent">媒体报道</span>
                     </div>
                     <div class="p-6">
@@ -243,10 +243,9 @@
                 </div>
 
                 <!-- 新闻卡片2 -->
-                <div class="news-card bg-white overflow-hidden fade-in" style="transition-delay: 0.1s;">
-                    <div class="news-media" data-material-slot="005">
-                        <!-- 素材位 005：后续替换为新闻封面图片。原临时图 images/别墅挂画主图-1.png 已隐藏。 -->
-                        <div class="news-placeholder"><strong>图片位 005</strong><small>建议 4:3 横版封面</small></div>
+                <div class="news-card bg-white overflow-hidden fade-in" data-category="媒体报道" style="transition-delay: 0.1s;">
+                    <div class="news-media news-media--filled" data-material-slot="005">
+                        <img src="images/curated/news-005-cctv.jpg" alt="央视中国诗词大会苏绣技艺展示画面" width="960" height="720" loading="lazy">
                         <span class="news-category news-category--accent">媒体报道</span>
                     </div>
                     <div class="p-6">
@@ -258,10 +257,9 @@
                 </div>
 
                 <!-- 新闻卡片3 -->
-                <div class="news-card bg-white overflow-hidden fade-in" style="transition-delay: 0.2s;">
-                    <div class="news-media" data-material-slot="006">
-                        <!-- 素材位 006：后续替换为新闻封面图片。原临时图 images/studio/hanfu-collaboration.jpg 已隐藏。 -->
-                        <div class="news-placeholder"><strong>图片位 006</strong><small>建议 4:3 横版封面</small></div>
+                <div class="news-card bg-white overflow-hidden fade-in" data-category="活动讯息" style="transition-delay: 0.2s;">
+                    <div class="news-media news-media--filled" data-material-slot="006">
+                        <img src="images/curated/news-006-zuixu.jpg" alt="赘婿动画与苏绣联名宣传片中的杨雪" width="960" height="720" loading="lazy">
                         <span class="news-category news-category--primary">活动讯息</span>
                     </div>
                     <div class="p-6">
@@ -273,10 +271,9 @@
                 </div>
 
                 <!-- 新闻卡片4 -->
-                <div class="news-card bg-white overflow-hidden fade-in">
-                    <div class="news-media" data-material-slot="007">
-                        <!-- 素材位 007：后续替换为新闻封面图片。原临时图 images/别墅挂画-2.png 已隐藏。 -->
-                        <div class="news-placeholder"><strong>图片位 007</strong><small>建议 4:3 横版封面</small></div>
+                <div class="news-card bg-white overflow-hidden fade-in" data-category="活动讯息">
+                    <div class="news-media news-media--filled" data-material-slot="007">
+                        <img src="images/curated/news-007-heilan.jpg" alt="海澜之家苏绣国潮纪录片画面，杨雪在工作室案前" width="960" height="720" loading="lazy">
                         <span class="news-category news-category--primary">活动讯息</span>
                     </div>
                     <div class="p-6">
@@ -288,10 +285,9 @@
                 </div>
 
                 <!-- 新闻卡片5 -->
-                <div class="news-card bg-white overflow-hidden fade-in" style="transition-delay: 0.1s;">
-                    <div class="news-media" data-material-slot="008">
-                        <!-- 素材位 008：后续替换为新闻封面图片。原临时图 images/studio/cultural-exchange.jpg 已隐藏。 -->
-                        <div class="news-placeholder"><strong>图片位 008</strong><small>建议 4:3 横版封面</small></div>
+                <div class="news-card bg-white overflow-hidden fade-in" data-category="活动讯息" style="transition-delay: 0.1s;">
+                    <div class="news-media news-media--filled" data-material-slot="008">
+                        <img src="images/curated/news-008-craft-hands.jpg" alt="苏绣匠心创作特写，细密丝线在指间交织" width="1200" height="900" loading="lazy">
                         <span class="news-category news-category--accent">活动讯息</span>
                     </div>
                     <div class="p-6">
@@ -303,10 +299,9 @@
                 </div>
 
                 <!-- 新闻卡片6 -->
-                <div class="news-card bg-white overflow-hidden fade-in" style="transition-delay: 0.2s;">
-                    <div class="news-media" data-material-slot="009">
-                        <!-- 素材位 009：后续替换为新闻封面图片。原临时图 images/别墅挂画-3.png 已隐藏。 -->
-                        <div class="news-placeholder"><strong>图片位 009</strong><small>建议 4:3 横版封面</small></div>
+                <div class="news-card bg-white overflow-hidden fade-in" data-category="媒体报道" style="transition-delay: 0.2s;">
+                    <div class="news-media news-media--filled" data-material-slot="009">
+                        <img src="images/curated/news-009-tencent.jpg" alt="腾讯非遗日《非遗正青春》纪录片中的刺绣传承画面" width="960" height="720" loading="lazy">
                         <span class="news-category news-category--accent">媒体报道</span>
                     </div>
                     <div class="p-6">
@@ -318,25 +313,23 @@
                 </div>
 
                 <!-- 新闻卡片7 -->
-                <div class="news-card bg-white overflow-hidden fade-in">
-                    <div class="news-media" data-material-slot="010">
-                        <!-- 素材位 010：后续替换为新闻封面图片。原临时图 images/杨雪介绍.png 已隐藏。 -->
-                        <div class="news-placeholder"><strong>图片位 010</strong><small>建议 4:3 横版封面</small></div>
+                <div class="news-card bg-white overflow-hidden fade-in" data-category="活动讯息">
+                    <div class="news-media news-media--filled" data-material-slot="010">
+                        <img src="images/curated/news-010-erke.jpg" alt="鸿星尔克联名纪录片中杨雪在工作室设计运动鞋刺绣" width="960" height="720" loading="lazy">
                         <span class="news-category news-category--primary">活动讯息</span>
                     </div>
                     <div class="p-6">
                         <span class="text-accent text-sm">2021-01</span>
                         <h3 class="text-xl font-serif font-medium mt-2 mb-3 hover:text-accent transition-colors">鸿星尔克联名：茧影·飞绣运动鞋刺绣设计</h3>
-                        <p class="text-secondary text-sm leading-relaxed line-clamp-3">为鸿星尔克"茧影·飞绣"运动鞋系列进修刺绣设计，并参与拍摄宣传片，将传统刺绣融入现代运动时尚。</p>
+                        <p class="text-secondary text-sm leading-relaxed line-clamp-3">为鸿星尔克"茧影·飞绣"运动鞋系列进行刺绣设计，并参与拍摄宣传片，将传统刺绣融入现代运动时尚。</p>
                         <a href="#" class="inline-block mt-4 text-accent text-sm hover:text-primary transition-colors">查看详情 →</a>
                     </div>
                 </div>
 
                 <!-- 新闻卡片8 -->
-                <div class="news-card bg-white overflow-hidden fade-in" style="transition-delay: 0.1s;">
-                    <div class="news-media" data-material-slot="011">
-                        <!-- 素材位 011：后续替换为新闻封面图片。原临时图 images/别墅挂画-4.jpg 已隐藏。 -->
-                        <div class="news-placeholder"><strong>图片位 011</strong><small>建议 4:3 横版封面</small></div>
+                <div class="news-card bg-white overflow-hidden fade-in" data-category="媒体报道" style="transition-delay: 0.1s;">
+                    <div class="news-media news-media--filled" data-material-slot="011">
+                        <img src="images/curated/news-011-europe.jpg" alt="杨雪代表江苏省非遗项目赴欧洲开展文化交流活动" width="960" height="720" loading="lazy">
                         <span class="news-category news-category--accent">媒体报道</span>
                     </div>
                     <div class="p-6">
@@ -348,10 +341,9 @@
                 </div>
 
                 <!-- 新闻卡片9 -->
-                <div class="news-card bg-white overflow-hidden fade-in" style="transition-delay: 0.2s;">
-                    <div class="news-media" data-material-slot="012">
-                        <!-- 素材位 012：后续替换为新闻封面图片。原临时图 images/studio/lotus-detail.jpg 已隐藏。 -->
-                        <div class="news-placeholder"><strong>图片位 012</strong><small>建议 4:3 横版封面</small></div>
+                <div class="news-card bg-white overflow-hidden fade-in" data-category="展览讯息" style="transition-delay: 0.2s;">
+                    <div class="news-media news-media--filled" data-material-slot="012">
+                        <img src="images/curated/news-012-lingmou.jpg" alt="2025年百鹤杯百鹤新锐奖获奖双面绣作品《灵眸》" width="1200" height="900" loading="lazy">
                         <span class="news-category news-category--primary">展览讯息</span>
                     </div>
                     <div class="p-6">
@@ -426,6 +418,20 @@
         const fadeElements = document.querySelectorAll('.fade-in');
         const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
         fadeElements.forEach(el => observer.observe(el));
+        document.querySelectorAll('.news-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.news-filter-btn').forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white');
+                    b.classList.add('bg-white', 'text-primary');
+                });
+                btn.classList.remove('bg-white', 'text-primary');
+                btn.classList.add('bg-primary', 'text-white');
+                document.querySelectorAll('.news-card[data-category]').forEach(card => {
+                    card.style.display = (filter === '全部' || card.dataset.category === filter) ? '' : 'none';
+                });
+            });
+        });
     </script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+# Secrets & environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*credentials*.json
+*secret*.json
+
+# macOS / Windows metadata
+.DS_Store
+Thumbs.db
+
+# Local working files (not published to GitHub Pages)
+稿件/
+outputs/
+videos/
+scripts/
